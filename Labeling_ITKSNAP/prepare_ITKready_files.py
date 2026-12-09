@@ -40,19 +40,6 @@ def get_valid_path_cli() -> Path:
     assert (protocol[:2]=='T1') | (protocol[:2]=='T2'), "Need to choose a protocol of T1, T2 or T1p!"
     print(f"Entered protocol: {protocol}")
     
-    num = -2
-    while num > -6:
-        patient = path_parts[num]
-        if patient[0]=='P':
-            print(f"Entered patient: {patient}")
-            break
-        elif patient[0]=='D' and patient!='DicomData':
-            print(f"Entered patient: {patient}")
-            break
-        else:
-            num -= 1
-    assert num > -6, "No valid patient found!"
-    
     return path_data
 
 
@@ -67,16 +54,6 @@ def config_path_data2save(datapath_root: str, path_data2read: Path) -> Path:
     protocol = path_parts[-1]   
     protocol_general = protocol.rsplit('_',1)[0]
     
-    num = -2
-    while num > -6:
-        patient = path_parts[num]
-        if patient[0]=='P':
-            break
-        elif patient[0]=='D' and patient!='DicomData':
-            break
-        else:
-            num -= 1
- 
     path_data2save = os.path.join(datapath_root,patient,protocol_general)
     os.makedirs(path_data2save,exist_ok=True)
     
