@@ -12,8 +12,8 @@ Outputs:
 """
 
 import os
-import sys
-sys.path.append('/path_to_your_data/MYO_AHA6')
+#import sys
+#sys.path.append('/path_to_your_data/MYO_AHA6')
 import json
 import SimpleITK as sitk
 import pandas as pd
